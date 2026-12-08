@@ -135,7 +135,28 @@
     'USA': { primary: '#00205B', secondary: '#C41E3A', abbr: 'USA' },
     'Ohio St': { primary: '#BB0000', secondary: '#666666', abbr: 'OSU' },
     'Ohio State': { primary: '#BB0000', secondary: '#666666', abbr: 'OSU' },
-    'OSU': { primary: '#BB0000', secondary: '#666666', abbr: 'OSU' }
+    'OSU': { primary: '#BB0000', secondary: '#666666', abbr: 'OSU' },
+    // 2026-27 bowl / CFP opponents
+    'Cincy': { primary: '#E00122', secondary: '#000000', abbr: 'CIN' },
+    'Cincinnati': { primary: '#E00122', secondary: '#000000', abbr: 'CIN' },
+    'BYU': { primary: '#002E5D', secondary: '#FFFFFF', abbr: 'BYU' },
+    'Iowa': { primary: '#FFCD00', secondary: '#000000', abbr: 'IOWA' },
+    'Boise St': { primary: '#0033A0', secondary: '#D64309', abbr: 'BSU' },
+    'Boise State': { primary: '#0033A0', secondary: '#D64309', abbr: 'BSU' },
+    'Miami': { primary: '#005030', secondary: '#F47321', abbr: 'UM' },
+    'Texas Tech': { primary: '#CC0000', secondary: '#000000', abbr: 'TTU' },
+    'TTU': { primary: '#CC0000', secondary: '#000000', abbr: 'TTU' },
+    'Indiana': { primary: '#990000', secondary: '#EEEDEB', abbr: 'IU' },
+    'ECU': { primary: '#592A8A', secondary: '#FDC82F', abbr: 'ECU' },
+    'East Carolina': { primary: '#592A8A', secondary: '#FDC82F', abbr: 'ECU' },
+    'Penn St': { primary: '#041E42', secondary: '#FFFFFF', abbr: 'PSU' },
+    'Penn State': { primary: '#041E42', secondary: '#FFFFFF', abbr: 'PSU' },
+    'Nebraska': { primary: '#E41C38', secondary: '#FDF2D9', abbr: 'NEB' },
+    'USC': { primary: '#990000', secondary: '#FFC72C', abbr: 'USC' },
+    'Baylor': { primary: '#154734', secondary: '#FFB81C', abbr: 'BAY' },
+    'Wisconsin': { primary: '#C5050C', secondary: '#FFFFFF', abbr: 'WIS' },
+    'Iowa St': { primary: '#C8102E', secondary: '#F1BE48', abbr: 'ISU' },
+    'Iowa State': { primary: '#C8102E', secondary: '#F1BE48', abbr: 'ISU' }
   };
 
   // Games are entered with a "matchup" label following the "Away @ Home"
