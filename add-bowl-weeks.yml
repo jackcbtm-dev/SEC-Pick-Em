@@ -1,0 +1,41 @@
+name: Add bowl weeks
+
+# One-off: queues "Bowl Week 1" (CFP first round + Gasparilla) and
+# "Bowl Week 2" (the rest of the SEC bowls) onto the live app's upcoming
+# list. Run it from the Actions tab. Safe to re-run -- a week is skipped if
+# its label already exists.
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          cat > bowl-weeks.sql <<'SQL'
+          -- One-off: queue the two bowl weeks onto the live app's upcoming list.
+          -- Safe to re-run: each week is only added if no queued/current/past week
+          -- already has that label.
+
+          UPDATE state
+          SET json = json_set(json, '$.upcoming',
+                json_insert(COALESCE(json_extract(json, '$.upcoming'), json('[]')), '$[#]', json('{"label": "Bowl Week 1", "games": [{"matchup": "Cincy vs Bama (Gasparilla)", "teamA": "Cincy", "teamB": "Bama", "spread": "", "kickoff": "2026-12-18T14:30:00-05:00"}, {"matchup": "Indiana @ BYU (CFP)", "teamA": "Indiana", "teamB": "BYU", "spread": "", "kickoff": "2026-12-18T20:00:00-05:00"}, {"matchup": "Iowa @ Tenn (CFP)", "teamA": "Iowa", "teamB": "Tenn", "spread": "", "kickoff": "2026-12-19T12:00:00-05:00"}, {"matchup": "Boise St @ Texas (CFP)", "teamA": "Boise St", "teamB": "Texas", "spread": "", "kickoff": "2026-12-19T15:30:00-05:00"}, {"matchup": "Texas Tech @ Miami (CFP)", "teamA": "Texas Tech", "teamB": "Miami", "spread": "", "kickoff": "2026-12-19T19:30:00-05:00"}]}')))
+          WHERE id = 1 AND instr(json, '"Bowl Week 1"') = 0;
+
+          UPDATE state
+          SET json = json_set(json, '$.upcoming',
+                json_insert(COALESCE(json_extract(json, '$.upcoming'), json('[]')), '$[#]', json('{"label": "Bowl Week 2", "games": [{"matchup": "ECU vs SCAR (Birmingham)", "teamA": "ECU", "teamB": "SCAR", "spread": "", "kickoff": "2026-12-29T14:00:00-05:00"}, {"matchup": "L''ville vs Auburn (Gator)", "teamA": "L''ville", "teamB": "Auburn", "spread": "", "kickoff": "2026-12-30T11:30:00-05:00"}, {"matchup": "Penn St vs UK (Music City)", "teamA": "Penn St", "teamB": "UK", "spread": "", "kickoff": "2026-12-30T15:00:00-05:00"}, {"matchup": "UF vs Nebraska (ReliaQuest)", "teamA": "UF", "teamB": "Nebraska", "spread": "", "kickoff": "2026-12-31T12:00:00-05:00"}, {"matchup": "USC vs Ole Miss (Las Vegas)", "teamA": "USC", "teamB": "Ole Miss", "spread": "", "kickoff": "2026-12-31T15:45:00-05:00"}, {"matchup": "Baylor vs Mizzou (Texas Bowl)", "teamA": "Baylor", "teamB": "Mizzou", "spread": "", "kickoff": "2026-12-31T19:30:00-05:00"}, {"matchup": "OU vs Wisconsin (Citrus)", "teamA": "OU", "teamB": "Wisconsin", "spread": "", "kickoff": "2027-01-02T12:00:00-05:00"}, {"matchup": "Iowa St vs LSU (Liberty)", "teamA": "Iowa St", "teamB": "LSU", "spread": "", "kickoff": "2027-01-02T19:30:00-05:00"}]}')))
+          WHERE id = 1 AND instr(json, '"Bowl Week 2"') = 0;
+
+          SELECT json_extract(json, '$.week') AS current_week, json_array_length(json_extract(json, '$.upcoming')) AS queued_weeks FROM state WHERE id = 1;
+          SQL
+          npx wrangler d1 execute sec-pickem-db --remote --file=./bowl-weeks.sql
